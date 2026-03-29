@@ -1,0 +1,144 @@
+# SuperMap GIS Agent
+
+> 基于 WorkBuddy 平台的完整 GIS 自动化解决方案，整合 MCP Server、iDesktopX Skill 和 iServer Skill，提供智能 GIS 工作流。
+
+## 项目简介
+
+SuperMap GIS Agent 通过 **MCP (Model Context Protocol)** 将 SuperMap iDesktopX 和 iServer 的 GIS 能力接入 AI Agent，让用户通过自然语言完成空间分析、数据管理、地图制图、服务发布等 GIS 操作。
+
+## 架构总览
+
+```
+用户 (自然语言)
+  ↓
+WorkBuddy 平台
+  ↓
+┌─────────────────────────────────────────────────┐
+│              SuperMap GIS Agent                  │
+├─────────────────────────────────────────────────┤
+│                                                   │
+│  Skill 层 (智能指导)                              │
+│  ├─ supermap-idesktop-skill  (桌面端自动化)       │
+│  └─ supermap-iserver-skill  (服务器管理)         │
+│                                                   │
+│  MCP Server 层 (核心工具)                         │
+│  ├─ iDesktopX 工具 (43 个) — 数据管理、空间分析  │
+│  └─ iServer 工具 (10 个)   — 服务管理、REST API  │
+│                                                   │
+│  iObjectsPy SDK 层 (底层引擎)                     │
+│  └─ SuperMap iDesktopX 2025                      │
+│                                                   │
+└─────────────────────────────────────────────────┘
+```
+
+## 仓库组成
+
+| 仓库 | 说明 | 工具数 |
+|------|------|--------|
+| [supermap-mcp-server](https://github.com/kruie/supermap-mcp-server) | MCP Server — 核心工具层 | 53 |
+| [supermap-idesktop-skill](https://github.com/kruie/supermap-idesktop-skill) | iDesktopX Skill — 桌面端自动化指导 | — |
+| [supermap-iserver-skill](https://github.com/kruie/supermap-iserver-skill) | iServer Skill — 服务器管理指导 | — |
+| **supermap-gis-agent** (本仓库) | 架构设计文档 | — |
+
+## MCP Server 能力 (53 个工具)
+
+### iDesktopX 工具 (43 个)
+
+| 类别 | 工具 | 说明 |
+|------|------|------|
+| 初始化与环境 | `initialize_supermap`, `get_environment_info`, `check_mcp_health` | 连接管理 |
+| 数据源管理 | `open_udbx_datasource`, `create_udbx_datasource`, `list_datasets`, `get_dataset_info` | UDBX 数据源 |
+| 数据导入 | `import_shapefile`, `import_gdb`, `import_geojson`, `import_csv`, `import_kml`, `import_dwg`, `import_osgb`, `import_tiff`, `import_image` | 9 种格式 |
+| 数据导出 | `export_shapefile`, `export_geojson`, `export_kml` | 3 种格式 |
+| 空间分析 | `create_buffer`, `clip_data`, `overlay_analysis`, `dissolve_features`, `convex_hull`, `union_features` | 缓冲、裁剪、叠加 |
+| 栅格分析 | `calculate_slope`, `calculate_aspect`, `calculate_hillshade` | 坡度、坡向、山体阴影 |
+| 插值分析 | `interpolate_idw`, `interpolate_kriging` | IDW、克里金 |
+| 密度分析 | `kernel_density` | 核密度 |
+| 水文分析 | `fill_sink`, `flow_direction`, `flow_accumulation`, `stream_extraction`, `watershed_delineation` | 填洼→流域 |
+| 地图制图 | `create_thematic_map` | 专题图 |
+| 工具函数 | `calculate_distance`, `calculate_area`, `convert_coordinate` | 测量、转换 |
+
+### iServer 工具 (10 个)
+
+| 类别 | 工具 | 说明 |
+|------|------|------|
+| 服务管理 | `iserver_list_services`, `iserver_get_service_info`, `iserver_start_service`, `iserver_stop_service` | 服务启停 |
+| 地图服务 | `iserver_get_map_info`, `iserver_get_map_image` | 地图查询 |
+| 数据服务 | `iserver_query_data`, `iserver_get_feature_by_id` | 数据查询 |
+| 安全认证 | `iserver_get_token` | 令牌获取 |
+| 空间分析 | `iserver_buffer_analysis`, `iserver_overlay_analysis` | 在线分析 |
+
+## 文档
+
+| 文档 | 说明 |
+|------|------|
+| [v1.0 初始架构](SuperMapGisAgent_Architecture.md) | 基础架构设计 |
+| [v2.0 优化架构](SuperMapGisAgent_Architecture_Optimized.md) | 智能决策层、插件系统、性能优化 |
+| [MCP 集成测试报告](MCP_Integration_Test_Report.md) | 功能验证与性能测试 |
+| [可行性分析报告](SuperMap_可行性分析报告.md) | MCP + Skill 整合可行性评估 |
+| [MCP + Skill 架构整合方案](SuperMap_MCP_Skill_Architecture.md) | 系统整合技术方案 |
+| [Skill 功能对比分析](SuperMap_Skill_功能对比分析报告.md) | Skill vs 官方帮助手册功能覆盖对比 |
+
+## 快速开始
+
+### 1. 安装 MCP Server
+
+```bash
+# 克隆 MCP Server
+git clone https://github.com/kruie/supermap-mcp-server.git
+
+# 配置 WorkBuddy MCP
+# 在 ~/.workbuddy/mcp.json 中添加:
+{
+  "mcpServers": {
+    "supermap-mcp-server": {
+      "command": "python",
+      "args": ["path/to/supermap_mcp_server.py"],
+      "env": {
+        "PYTHONPATH": "D:/software/supermap-idesktopx-2025-windows-x64-bin/bin_python/iobjectspy/iobjectspy-py310_64"
+      }
+    }
+  }
+}
+```
+
+### 2. 安装 Skills
+
+```bash
+# iDesktopX Skill
+git clone https://github.com/kruie/supermap-idesktop-skill.git
+# 安装到 ~/.workbuddy/skills/supermap-idesktop/
+
+# iServer Skill
+git clone https://github.com/kruie/supermap-iserver-skill.git
+# 安装到 ~/.workbuddy/skills/supermap-iserver/
+```
+
+### 3. 环境要求
+
+- **SuperMap iDesktopX**: 2025 (11.x)
+- **iObjectsPy**: 与 iDesktopX 同版本
+- **Python**: 3.10+
+- **Java**: 8+ (iObjectsPy 依赖)
+
+## 技术栈
+
+- **MCP SDK**: Model Context Protocol — AI Agent 标准工具接口
+- **iObjectsPy**: SuperMap Python SDK — GIS 核心引擎
+- **iServer REST API**: GIS 服务管理接口
+- **WorkBuddy**: AI Agent 开发平台
+
+## 开发路线
+
+- [x] MCP Server v1.0 — 11 个基础工具
+- [x] MCP Server v2.0 — 升级至 53 个工具
+- [x] iDesktopX Skill — 决策树 + 脚本 + 参考文档
+- [x] iServer Skill — 工作流 + 脚本 + REST API 参考
+- [x] 架构设计文档 — v1.0 + v2.0
+- [ ] MCP 工具描述中文化 + 新增 SQL 查询工具
+- [ ] iDesktopX Skill v2.0 重构 — MCP 映射 + 示例场景
+- [ ] 真实场景集成测试
+
+## License
+
+MIT License
