@@ -35,21 +35,22 @@ WorkBuddy 平台
 
 | 仓库 | 说明 | 工具数 |
 |------|------|--------|
-| [supermap-mcp-server](https://github.com/kruie/supermap-mcp-server) | MCP Server — 核心工具层 | 53 |
+| [supermap-mcp-server](https://github.com/kruie/supermap-mcp-server) | MCP Server — 核心工具层 | 57 |
 | [supermap-idesktop-skill](https://github.com/kruie/supermap-idesktop-skill) | iDesktopX Skill — 桌面端自动化指导 | — |
 | [supermap-iserver-skill](https://github.com/kruie/supermap-iserver-skill) | iServer Skill — 服务器管理指导 | — |
 | **supermap-gis-agent** (本仓库) | 架构设计文档 | — |
 
-## MCP Server 能力 (53 个工具)
+## MCP Server 能力 (57 个工具)
 
-### iDesktopX 工具 (43 个)
+### iDesktopX 工具 (47 个)
 
 | 类别 | 工具 | 说明 |
 |------|------|------|
 | 初始化与环境 | `initialize_supermap`, `get_environment_info`, `check_mcp_health` | 连接管理 |
-| 数据源管理 | `open_udbx_datasource`, `create_udbx_datasource`, `list_datasets`, `get_dataset_info` | UDBX 数据源 |
+| 数据源管理 | `open_udbx_datasource`, `create_udbx_datasource`, `list_datasets`, `get_dataset_info`, `query_dataset`, `delete_dataset` | UDBX 数据源 |
 | 数据导入 | `import_shapefile`, `import_gdb`, `import_geojson`, `import_csv`, `import_kml`, `import_dwg`, `import_osgb`, `import_tiff`, `import_image` | 9 种格式 |
 | 数据导出 | `export_shapefile`, `export_geojson`, `export_kml` | 3 种格式 |
+| 批量处理 | `batch_import`, `batch_export` | 多文件/多格式 |
 | 空间分析 | `create_buffer`, `clip_data`, `overlay_analysis`, `dissolve_features`, `convex_hull`, `union_features` | 缓冲、裁剪、叠加 |
 | 栅格分析 | `calculate_slope`, `calculate_aspect`, `calculate_hillshade` | 坡度、坡向、山体阴影 |
 | 插值分析 | `interpolate_idw`, `interpolate_kriging` | IDW、克里金 |
@@ -132,11 +133,15 @@ git clone https://github.com/kruie/supermap-iserver-skill.git
 
 - [x] MCP Server v1.0 — 11 个基础工具
 - [x] MCP Server v2.0 — 升级至 53 个工具
+- [x] MCP Server v2.1 — 升级至 55 个工具，全量中文化，新增 SQL 查询/删除数据集
+- [x] MCP Server v2.2 — 升级至 57 个工具，新增批量导入导出
 - [x] iDesktopX Skill — 决策树 + 脚本 + 参考文档
+- [x] iDesktopX Skill v2.1 — MCP 映射表更新，工具数量同步 55
+- [x] iDesktopX Skill v2.2 — 新增 4 个示例场景 (examples/)
 - [x] iServer Skill — 工作流 + 脚本 + REST API 参考
+- [x] iServer Skill v2.1 — 架构图更新，MCP 工具参考表完善
 - [x] 架构设计文档 — v1.0 + v2.0
-- [ ] MCP 工具描述中文化 + 新增 SQL 查询工具
-- [ ] iDesktopX Skill v2.0 重构 — MCP 映射 + 示例场景
+- [x] 4 个仓库全部创建并推送到 GitHub
 - [ ] 真实场景集成测试
 
 ## License
